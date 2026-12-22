@@ -14,17 +14,19 @@ builder.Services.AddSwaggerGen(c =>
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "challenge", Version = "v1" });
 });
 
-//// Register the IBookingService and its implementation
+
 //builder.Services.AddScoped<IBookingService, BookingService>();
 //builder.Services.AddSingleton<IBookingService, BookingService>();
+//builder.Services.AddTransient<IBookingService, BookingService>();
 
-//// Register the IBookingRepository and its implementation
 //builder.Services.AddScoped<IBookingRepository, BookingRepository>();
 //builder.Services.AddSingleton<IBookingRepository, BookingRepository>();
+//builder.Services.AddTransient<IBookingRepository, BookingRepository>();
 
-//// Register the InMemoryDbContext as a singleton
 //builder.Services.AddScoped<InMemoryDbContext>();
 //builder.Services.AddSingleton<InMemoryDbContext>();
+//builder.Services.AddTransient<InMemoryDbContext>();
+
 
 var app = builder.Build();
 
@@ -36,7 +38,7 @@ if (app.Environment.IsDevelopment())
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Nombre de tu API V1");
         // URL de la interfaz de usuario de Swagger (opcional)
-        c.RoutePrefix = "api"; // Configura la raÌz de la URL donde se servir· Swagger UI, por ejemplo "/" para la raÌz del sitio
+        c.RoutePrefix = "api"; // Configura la ra√≠z de la URL donde se servir√° Swagger UI, por ejemplo "/" para la ra√≠z del sitio
     });
 }
 
